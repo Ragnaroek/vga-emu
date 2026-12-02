@@ -144,11 +144,7 @@ impl VGAApp {
 
         let texture = cc.egui_ctx.load_texture(
             "framebuffer",
-            ColorImage {
-                size: [width, height],
-                pixels: initial_fb,
-                ..Default::default()
-            },
+            ColorImage::new([width, height], initial_fb),
             TextureOptions::NEAREST,
         );
 
@@ -198,11 +194,7 @@ impl eframe::App for VGAApp {
 
         let pixels = self.fb.lock().expect("fb lock").clone();
         self.texture.set(
-            ColorImage {
-                size: [self.width, self.height],
-                pixels,
-                ..Default::default()
-            },
+            ColorImage::new([self.width, self.height], pixels),
             TextureOptions::NEAREST,
         );
 
