@@ -163,18 +163,18 @@ impl VGAApp {
 
     pub fn set_key(&self, key: Key) {
         let mut im = self.im.write().expect("write lock");
-        // TODO map full key set
-        if key == Key::Enter {
-            im.keyboard.buttons[NumCode::Return as usize] = true;
-            im.keyboard.update_last_value(NumCode::Return);
+        let num_code = to_num_code(key);
+        if num_code != NumCode::Bad {
+            im.keyboard.buttons[num_code as usize] = true;
+            im.keyboard.update_last_value(num_code);
         }
     }
 
     pub fn clear_key(&self, key: Key) {
         let mut im = self.im.write().expect("write lock");
-        // TODO map full key set
-        if key == Key::Enter {
-            im.keyboard.buttons[NumCode::Return as usize] = true;
+        let num_code = to_num_code(key);
+        if num_code != NumCode::Bad {
+            im.keyboard.buttons[num_code as usize] = false;
         }
     }
 }
@@ -222,5 +222,88 @@ impl PixelBuffer for Vec<Color32> {
     const PIXEL_WIDTH: usize = 1;
     fn set_rgb(&mut self, offset: usize, r: u8, g: u8, b: u8) {
         self[offset] = Color32::from_rgb(r, g, b);
+    }
+}
+
+fn to_num_code(key: Key) -> NumCode {
+    match key {
+        Key::Backspace => return NumCode::BackSpace,
+        Key::Tab => return NumCode::Tab,
+        Key::Enter => return NumCode::Return,
+        Key::Escape => return NumCode::Escape,
+        Key::Space => return NumCode::Space,
+        Key::AltLeft => return NumCode::Alt,
+        Key::AltRight => return NumCode::Alt,
+        Key::ControlLeft => return NumCode::Control,
+        Key::ControlRight => return NumCode::Control,
+        Key::CapsLock => return NumCode::CapsLock,
+        Key::ShiftLeft => return NumCode::LShift,
+        Key::ShiftRight => return NumCode::RShift,
+        Key::ArrowUp => return NumCode::UpArrow,
+        Key::ArrowDown => return NumCode::DownArrow,
+        Key::ArrowLeft => return NumCode::LeftArrow,
+        Key::ArrowRight => return NumCode::RightArrow,
+        Key::Insert => return NumCode::Insert,
+        Key::Delete => return NumCode::Delete,
+        Key::NumLock => return NumCode::NumLock,
+        Key::ScrollLock => return NumCode::ScrollLock,
+        Key::PrintScreen => return NumCode::PrintScreen,
+        Key::Home => return NumCode::Home,
+        Key::End => return NumCode::End,
+        Key::PageUp => return NumCode::PgUp,
+        Key::PageDown => return NumCode::PgDn,
+        Key::Minus => return NumCode::Minus,
+        Key::Equals => return NumCode::Equals,
+        Key::OpenBracket => return NumCode::LeftBracket,
+        Key::CloseBracket => return NumCode::RightBracket,
+        Key::F1 => return NumCode::F1,
+        Key::F2 => return NumCode::F2,
+        Key::F3 => return NumCode::F3,
+        Key::F4 => return NumCode::F4,
+        Key::F5 => return NumCode::F5,
+        Key::F6 => return NumCode::F6,
+        Key::F7 => return NumCode::F7,
+        Key::F8 => return NumCode::F8,
+        Key::F9 => return NumCode::F9,
+        Key::F10 => return NumCode::F10,
+        Key::F11 => return NumCode::F11,
+        Key::F12 => return NumCode::F12,
+        Key::Num1 => return NumCode::Num1,
+        Key::Num2 => return NumCode::Num2,
+        Key::Num3 => return NumCode::Num3,
+        Key::Num4 => return NumCode::Num4,
+        Key::Num5 => return NumCode::Num5,
+        Key::Num6 => return NumCode::Num6,
+        Key::Num7 => return NumCode::Num7,
+        Key::Num8 => return NumCode::Num8,
+        Key::Num9 => return NumCode::Num9,
+        Key::Num0 => return NumCode::Num0,
+        Key::A => return NumCode::A,
+        Key::B => return NumCode::B,
+        Key::C => return NumCode::C,
+        Key::D => return NumCode::D,
+        Key::E => return NumCode::E,
+        Key::F => return NumCode::F,
+        Key::G => return NumCode::G,
+        Key::H => return NumCode::H,
+        Key::I => return NumCode::I,
+        Key::J => return NumCode::J,
+        Key::K => return NumCode::K,
+        Key::L => return NumCode::L,
+        Key::M => return NumCode::M,
+        Key::N => return NumCode::N,
+        Key::O => return NumCode::O,
+        Key::P => return NumCode::P,
+        Key::Q => return NumCode::Q,
+        Key::R => return NumCode::R,
+        Key::S => return NumCode::S,
+        Key::T => return NumCode::T,
+        Key::U => return NumCode::U,
+        Key::V => return NumCode::V,
+        Key::W => return NumCode::W,
+        Key::X => return NumCode::X,
+        Key::Y => return NumCode::Y,
+        Key::Z => return NumCode::Z,
+        _ => return NumCode::Bad,
     }
 }
