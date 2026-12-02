@@ -1,3 +1,0 @@
-CURR:
-- update iron-wolf with new version and make egui default there
-=> NEXT: full impl of egui keymapping for InputMonitoring

@@ -4,6 +4,9 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 # [Unreleased]
 
+# [0.9.0]
+- egui backend added
+
 # [0.8.1]
 - fullscreen toggle fix
 - example cleanup
